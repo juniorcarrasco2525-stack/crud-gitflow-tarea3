@@ -6,6 +6,9 @@ let items = [];
 let nextId = 1;
 
 app.post('/items', (req, res) => {
+    if (!req.body.name) {
+    return res.status(400).json({ error: 'El campo name es obligatorio' });
+  }
   const item = { id: nextId++, ...req.body };
   items.push(item);
   res.status(201).json(item);
