@@ -26,5 +26,13 @@ app.put('/items/:id', (req, res) => {
   res.json(item);
 });
 
+app.delete('/items/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const exists = items.some(i => i.id === id);
+  if (!exists) return res.status(404).json({ error: 'Item no encontrado' });
+  items = items.filter(i => i.id !== id);
+  res.status(204).send();
+});
+
 //RUTAS 
 app.listen(3000, () => console.log('Servidor corriendo en puerto 3000'));
